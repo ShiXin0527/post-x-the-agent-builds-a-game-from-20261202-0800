@@ -28,12 +28,12 @@ const parsed: unknown = JSON.parse(raw);
 if (
   typeof parsed !== 'object' ||
   parsed === null ||
-  typeof (parsed as { post?: unknown }).post !== 'string'
+  typeof (parsed as { url?: unknown }).url !== 'string'
 ) {
-  console.error('POST.json must be an object with a "post" string.');
+  console.error('POST.json must be an object with a "url" string.');
   process.exit(1);
 }
-const post = (parsed as { post: string }).post;
+const post = (parsed as { url: string }).url;
 if (!post.startsWith('https://x.com/')) {
   console.error(`Not an X post address: ${post}`);
   process.exit(1);
@@ -41,7 +41,7 @@ if (!post.startsWith('https://x.com/')) {
 mkdirSync(outputDir, { recursive: true });
 writeFileSync(
   join(outputDir, 'POST.json'),
-  `${JSON.stringify({ post }, null, 2)}\n`,
+  `${JSON.stringify({ url: post }, null, 2)}\n`,
   'utf8',
 );
 console.log(`Wrote post to ${join(outputDir, 'POST.json')}.`);
